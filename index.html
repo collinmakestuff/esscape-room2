@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Our Escape Room</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  text-align: center;
+  padding: 20px;
+  margin: 0;
+  min-height: 100vh;
+  background: repeating-linear-gradient(
+    45deg,
+    #ffffff,
+    #ffffff 40px,
+    #f7c1cf 40px,
+    #f7c1cf 80px
+  );
+}
+.room { display: none; }
+.active { display: block; }
+.container {
+  max-width: 600px;
+  margin: auto;
+  background: rgba(255,255,255,0.9);
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+h2 { color: #c97c88; }
+p { color: #444; line-height: 1.5; }
+button {
+  padding: 14px 28px;
+  font-size: 18px;
+  background: #f4a6b8;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  margin-top: 20px;
+  cursor: pointer;
+}
+button:hover { background: #e892a8; }
+input {
+  padding: 12px;
+  font-size: 16px;
+  width: 80%;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  margin-top: 10px;
+}
+img { max-width: 100%; border-radius: 14px; margin-top: 10px; }
+.path-step { margin: 10px 0; padding: 12px; border-radius: 12px; background: #f4a6b8; color: white; cursor: pointer; }
+.path-step:hover { background: #e892a8; }
+.hint { font-size: 14px; color: #888; margin-top: 5px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- ROOM 0: COVER -->
+<div class="room active" id="room0">
+  <img src="https://i.imgur.com/rggMBYE.jpeg" alt="Entry Photo">
+  <p><em>A journey of faith, love, and growth.</em></p>
+  <button onclick="nextRoom(1)">Start</button>
+</div>
+
+<!-- ROOM 1: Our Beginning -->
+<div class="room" id="room1">
+  <h2>Our Beginning</h2>
+  <p>Where did our story first begin?<br><small>(Games, lights, and prizes)</small></p>
+  <input id="answer1" placeholder="Your answer">
+  <button onclick="checkAnswer(1,'dave')">Unlock</button>
+</div>
+
+<!-- ROOM 2: God at the Center -->
+<div class="room" id="room2">
+  <h2>God at the Center</h2>
+  <p>“Trust in the Lord with all your heart…”<br>What book is this verse from?</p>
+  <input id="answer2" placeholder="Book name">
+  <button onclick="checkAnswer(2,'proverbs')">Unlock</button>
+</div>
+
+<!-- ROOM 3: Growing Together -->
+<div class="room" id="room3">
+  <h2>Growing Together</h2>
+  <p>One word that describes us right now:</p>
+  <input id="answer3" placeholder="One word">
+  <button onclick="checkAnswer(3,'growing')">Unlock</button>
+</div>
+
+<!-- ROOM 4: Love -->
+<div class="room" id="room4">
+  <h2>Love</h2>
+  <p>“Love is patient, love is kind…”<br>What chapter of Corinthians is this?</p>
+  <input id="answer4" placeholder="Chapter number">
+  <button onclick="checkAnswer(4,'13')">Final Unlock</button>
+</div>
+
+<!-- ROOM 5: Cookout -->
+<div class="room" id="room5">
+  <h2>Our Favorite Restaurant</h2>
+  <img src="https://via.placeholder.com/400x200.png?text=Cookout+Clipart" alt="Cookout">
+  <p>Do you remember our favorite dishes here? <br><small>(Hint: Melina loves fries 🍟, Collin loves shakes 🥤)</small></p>
+  <button onclick="nextRoom(6)">Next</button>
+</div>
+
+<!-- ROOM 6: Olivia Dean -->
+<div class="room" id="room6">
+  <h2>Our Favorite Artist</h2>
+  <img src="https://via.placeholder.com/400x200.png?text=Olivia+Dean+Clipart" alt="Olivia Dean">
+  <p>Current favorite artist: Olivia Dean 🎵<br>Maybe you can sing along? 🎶</p>
+  <button onclick="nextRoom(7)">Next</button>
+</div>
+
+<!-- ROOM 7: Cozy Word Room -->
+<div class="room" id="room7">
+  <h2>Cozy Word Game</h2>
+  <p>One word that represents warmth, comfort, and Melina’s favorite season.<br>
+  Hints: 🍣 Sushi Bake, 🌞 Favorite season, 🏡 Mrs. Hunter, Cozy & family vibes</p>
+  <input id="answer7" placeholder="Guess the word">
+  <button onclick="checkAnswer(7,'summer')">Unlock</button>
+</div>
+
+<!-- ROOM 8: Travel Path Challenge -->
+<div class="room" id="room8">
+  <h2>Travel Path Challenge 🌍</h2>
+  <p>We’re traveling together! Unlock the clues at each stop to reach the final destination.</p>
+  <div class="path-step" onclick="checkPathStep(1)">Stop 1: Favorite breakfast 🥞</div>
+  <div class="path-step" onclick="checkPathStep(2)">Stop 2: First movie we watched together 🎬</div>
+  <div class="path-step" onclick="checkPathStep(3)">Stop 3: Favorite park / hangout 🌳</div>
+  <div class="path-step" onclick="checkPathStep(4)">Stop 4: Collin's favorite dessert 🍰</div>
+  <p class="hint" id="pathHint">Click each step in the correct order to unlock the path!</p>
+</div>
+
+<!-- ROOM 9: Final Message -->
+<div class="room" id="room9">
+  <h2>❤️ Final Message</h2>
+  <p>
+    My woman of God,<br><br>
+    I thank you for being so gracious with me, for your love, your kindness, and the way you reflect everything God teaches us about love. I love you in every season, when you’re anxious, when you’re sad, when you’re falling, and when you’re flying.<br><br>
+    You are fearfully and wonderfully made. God made you unique, intentional, and perfect in the way only He could. Melina, you are beautiful, graceful, and a source of peace to me.<br><br>
+    I want to bring that same peace to you. I love you, and I am always here for you.
+  </p>
+</div>
+
+</div>
+
+<script>
+let activeRoom = 0;
+let pathStepsUnlocked = [false,false,false,false];
+
+function nextRoom(num){
+  document.querySelector('.active').classList.remove('active');
+  document.getElementById('room'+num).classList.add('active');
+  activeRoom = num;
+}
+
+function checkAnswer(room, correct){
+  let input = document.getElementById('answer'+room).value.toLowerCase().trim();
+  if(input.includes(correct)){
+    nextRoom(room+1);
+  } else { alert("Try again 💭"); }
+}
+
+// Travel Path Challenge
+function checkPathStep(step){
+  if(step === 1 && !pathStepsUnlocked[0]){
+    alert("Clue unlocked: Pancakes! 🍴");
+    pathStepsUnlocked[0] = true;
+  } else if(step === 2 && pathStepsUnlocked[0] && !pathStepsUnlocked[1]){
+    alert("Clue unlocked: First movie 🎬");
+    pathStepsUnlocked[1] = true;
+  } else if(step === 3 && pathStepsUnlocked[1] && !pathStepsUnlocked[2]){
+    alert("Clue unlocked: Favorite park 🌳");
+    pathStepsUnlocked[2] = true;
+  } else if(step === 4 && pathStepsUnlocked[2] && !pathStepsUnlocked[3]){
+    alert("Final stop unlocked! 🍰");
+    pathStepsUnlocked[3] = true;
+    nextRoom(9); // go to final message
+  } else {
+    alert("You need to unlock the previous step first!");
+  }
+}
+</script>
+
+</body>
+</html>
